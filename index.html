@@ -357,9 +357,106 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   .person[data-type="mama"] .name{display:block;align-content:center}
 }
 
+/* Заставка. Иллюстрации здесь только знакомят с героями. */
+.welcome .page {
+  min-height:100svh;display:grid;align-content:center;
+  padding-block:calc(clamp(20px,4svh,55px) + env(safe-area-inset-top)) calc(clamp(26px,5svh,64px) + env(safe-area-inset-bottom));
+}
+.welcome h1 {margin:0 auto clamp(35px,5.6svh,64px)}
+#intro {
+  --panel:min(100%,clamp(650px,77svh,770px));
+  --photo-size:clamp(109px,min(12vw,16svh),149px);
+  margin:auto;position:relative;
+}
+.intro-art{display:flex;align-items:center;justify-content:center;position:relative}
+.lineup{display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.lineup span{display:block;width:var(--photo-size);aspect-ratio:1/1.12;border:var(--line);
+  padding:4px;background:var(--paper);border-radius:18px;position:relative;box-shadow:0 3px var(--ink);
+  transform-origin:bottom center;transform:rotate(var(--angle,0deg)) translateY(var(--down,0%))}
+.lineup span+span{margin-left:calc(-1 * var(--photo-size) * .075)}
+.lineup span:nth-child(1){--angle:-11deg;--down:13%}
+.lineup span:nth-child(2){--angle:-5.5deg;--down:4%;z-index:1}
+.lineup span:nth-child(3){z-index:2}
+.lineup span:nth-child(4){--angle:5.5deg;--down:4%;z-index:1}
+.lineup span:nth-child(5){--angle:11deg;--down:13%}
+.lineup img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.intro-doodle{position:absolute;width:clamp(93px,13vw,184px);top:44%;pointer-events:none}
+.intro-doodle:first-child{left:0;transform:rotate(-8deg)}
+.intro-doodle:last-child{right:0;transform:rotate(5deg)}
+.guide{width:var(--panel);margin:calc(-.14 * var(--photo-size)) auto 0;
+  position:relative;z-index:3;padding:clamp(22px,3.8svh,39px) clamp(36px,4.6vw,66px) clamp(27px,4.3svh,44px);
+  background:var(--paper);border:var(--line);border-radius:28px;
+  box-shadow:0 5px #f7bac1,0 7px var(--ink),0 16px 27px #9a46570e}
+#how-to-play{font:700 clamp(1.7rem,3.8svh,2.2rem)/1.16 Lora,Georgia,serif;letter-spacing:-.04em;
+  display:flex;gap:14px;align-items:center;justify-content:center}
+#how-to-play svg{width:.68em;height:.94em;transform:rotate(-9deg)}
+#how-to-play svg:last-child{transform:rotate(11deg)}
+.rules{counter-reset:rule;text-align:left;list-style:none;padding:0;display:grid;
+  gap:clamp(13px,2.1svh,23px);margin:clamp(18px,3svh,31px) auto clamp(22px,3.6svh,37px);
+  font-size:clamp(1.1rem,2.28svh,1.305rem);line-height:1.38;letter-spacing:-.015em}
+.rules li{display:flex;align-items:center;gap:1em;counter-increment:rule}
+.rules li::before{content:counter(rule);content:counter(rule) / "";display:grid;place-items:center;flex:none;width:1.9em;height:1.9em;
+  border:1.8px solid var(--ink);border-radius:50%;background:#ffb8cb;
+  font-size:1.025em;font-weight:700;box-shadow:0 2px var(--ink)}
+.rules li:nth-child(2)::before{background:#ffdb7c}
+.rules li:nth-child(3)::before{background:#99e7cd}
+.rules span{text-wrap:balance}
+.rules b{font-weight:700}
+.rules li:last-child b:last-child{color:#bc204d}
+#start{font-size:clamp(1.46rem,3svh,1.77rem);line-height:1.15;letter-spacing:-.025em;
+  min-height:clamp(64px,8.4svh,78px);width:min(100%,400px);gap:.48em;
+  margin:auto;background:#da235a;border:2.4px solid var(--ink);box-shadow:0 5px var(--ink)}
+#start svg{width:1em;height:1em;transform:rotate(-10deg)}
+#resume{display:block;margin:17px auto -7px;padding:8px 0;color:#982046;
+  text-decoration:underline;text-underline-offset:4px;line-height:1.25}
+@media (hover:hover) and (pointer:fine){
+  #start:hover{background:#c71a4d;box-shadow:0 7px var(--ink)}
+  #resume:hover{color:var(--ink)}
+}
+#start:active{transform:translateY(3px);box-shadow:0 2px var(--ink)}
+#content:focus{outline:none}
+@media(min-width:761px) and (max-width:1070px){
+  .intro-doodle{width:clamp(66px,10.7vw,107px);top:2%}
+  #intro{--panel:min(94%,690px)}
+}
+@media(max-width:760px){
+  #intro{--panel:100%;--photo-size:clamp(53px,17.4vw,95px)}
+  .welcome h1{margin-bottom:clamp(29px,4.9svh,43px);font-size:clamp(2rem,8.8vw,2.68rem)}
+  .welcome .page{padding-block:calc(21px + env(safe-area-inset-top)) calc(28px + env(safe-area-inset-bottom))}
+  .intro-doodle{width:min(16vw,83px);top:calc(-1 * clamp(49px,14vw,76px));transform-origin:top}
+  .intro-doodle:first-child{transform:translateY(-56%) rotate(-7deg);left:-.5%}
+  .intro-doodle:last-child{transform:translateY(-56%) rotate(6deg);right:-.5%}
+  .lineup span{border-width:1.6px;border-radius:11px;padding:2px;box-shadow:none}
+  .lineup img{border-radius:8px}
+  .guide{border-radius:22px;padding:clamp(18px,3svh,29px) clamp(16px,5.2vw,34px) clamp(23px,3.7svh,33px)}
+  #how-to-play{font-size:clamp(1.45rem,6.3vw,1.84rem);gap:10px}
+  .rules{gap:clamp(13px,2.3svh,20px);font-size:clamp(1rem,4.25vw,1.16rem);line-height:1.39;margin:clamp(16px,2.7svh,23px) auto clamp(20px,3.4svh,32px)}
+  .rules li{gap:12px;align-items:flex-start}
+  .rules li:before{width:1.72em;height:1.72em;border-width:1.6px}
+  #start{font-size:1.4rem;min-height:60px}
+  #resume{font-size:.95rem;margin-top:12px}
+}
+@media(max-height:705px){
+  .welcome .page{padding-block:14px 21px}
+  .welcome h1{margin-bottom:26px}
+  .guide{padding-block:16px 21px}
+  .rules{margin-block:14px 18px;font-size:1rem;gap:12px;line-height:1.3}
+  #start{min-height:54px;font-size:1.33rem}
+  #resume{margin-top:11px}
+}
+@media(max-width:380px) and (max-height:610px){
+  .welcome h1{font-size:1.72rem;margin-bottom:19px}
+  .guide{padding:12px 12px 16px}
+  .intro-doodle{width:13vw}
+  .rules li{gap:9px}
+  .rules{gap:9px;margin-block:11px 15px}
+  #intro{--photo-size:15.5vw}
+  #start{min-height:50px}
+}
+
 </style>
 </head>
-<body>
+<body class="welcome">
   <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
     <symbol id="star-icon" viewBox="0 0 32 32"><path d="M14.4 3.5q1.6-3.1 3.3 0l3.6 7.1 7.7 1.2q3.1.5.8 2.9l-5.5 5.4 1.3 7.7q.5 3.2-2.4 1.6L16 25.7l-7 3.7q-3 1.6-2.5-1.6l1.3-7.7-5.7-5.5q-2.3-2.3 1-2.8l7.8-1.2Z" fill="#ffce55" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="m8 14.5 5-.9L16 8" stroke="#fff4b1" stroke-linecap="round" fill="none" stroke-width="2.2"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
@@ -369,7 +466,7 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
     <symbol id="quote-mark" viewBox="0 0 62 48"><path d="M27.5 3.5C9.5 7.2 1.6 22 2 33.2 2.3 42 8 46 15 45.7c7.5-.3 12.2-6 12-13-.3-7-5-10.4-10.3-10.8C18.6 17 23 12 29 9ZM58.7 3.5c-17.8 3.7-25.9 18.5-25.5 29.7.3 8.8 6.1 12.8 13.1 12.5 7.5-.3 12.2-6 11.9-13-.3-7-5-10.4-10.3-10.8C50 17 54.2 12 60.3 9Z" fill="#ff6385" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
   </svg>
   <div class="page">
-    <header class="hud" aria-label="Ход игры">
+    <header id="hud" class="hud" hidden aria-label="Ход игры">
       <div class="counter">
         <svg class="deck-icon" viewBox="0 0 52 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
           <rect x="3.5" y="12" width="27" height="34" rx="4" fill="#ff89a1" transform="rotate(-16 17 29)"/>
@@ -391,7 +488,24 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
     </header>
     <main>
       <h1>Найди <em>зрелого<svg viewBox="0 0 240 19" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q93-3 237 8M38 17Q121 5 210 12" fill="none" stroke="#ff7592" stroke-linecap="round" stroke-width="4"/></svg></em> мужчину</h1>
-      <div id="play">
+      <section id="intro" aria-labelledby="how-to-play">
+        <div class="intro-art" aria-hidden="true">
+          <img class="intro-doodle" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjMwIDIxMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSJub25lIiBzdHJva2U9IiMzODIzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8ZGVmcz4KICAgPHBhdGggaWQ9InNwIiBkPSJNMCAtMThRMiAtMyAxMyAwUTIgMyAwIDE4US0yIDMgLTEzIDBRLTIgLTMgMCAtMThaIiBmaWxsPSIjZmZjZTU1IiBzdHJva2Utd2lkdGg9IjIuNiIvPgogPC9kZWZzPgogPHVzZSBocmVmPSIjc3AiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyIDU3KSByb3RhdGUoLTgpIi8+CiA8dXNlIGhyZWY9IiNzcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc3IDE0NSkgcm90YXRlKDEyKSBzY2FsZSguNykiLz4KIDxwYXRoIGQ9Ik03OSA0NWwzLTEybTcgMTYgOC03bS0yOCA1LTYtOCIgc3Ryb2tlPSIjZWQ2NTgzIiBzdHJva2Utd2lkdGg9IjMuMyIvPgogPGcgc3Ryb2tlLXdpZHRoPSIzLjIiIHRyYW5zZm9ybT0icm90YXRlKC0xNCwxMTAsMTEwKSI+CiAgPHBhdGggZD0iTTExNSAxNDRDMTA4IDEzOCA2MSAxMTMgNjEgODNDNjEgNTIgOTYgNTAgMTEwIDc1IDEyMyA0OSAxNjAgNTQgMTYwIDgzUTE2MSAxMTAgMTE1IDE0NFoiIGZpbGw9IiNmZjY5OGEiLz4KICA8cGF0aCBkPSJNMTEwIDc1QzEyMCA2MCAxMzYgNTUgMTQ2IDY2IDEzOCA2MiAxMjQgNjkgMTE0IDg3IDEwMSA2MiA4MSA2MCA3MSA3NiA3MiA2MCA5NSA1MiAxMTAgNzVaIiBmaWxsPSIjZmY5YWFiIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJNNzkgMTE2cTExIDYgMjcgOWMyMC01IDQyLTE5IDUyLTMzcS02IDIxLTQzIDUwWiIgZmlsbD0iI2VjNDE2YyIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTTczIDg3cS0yLTkgNS0xNG01LTMgMy0uOCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHBhdGggZD0iTTExNyAxMDNsNjktMzNtLTgxIDQwLTY4IDMyIi8+CiAgPHBhdGggZD0ibTE3MSA2NyAyNC0xLTE1IDE3LTItOVoiIGZpbGw9IiNmZmNkNWIiLz4KICA8cGF0aCBkPSJNNjQgMTI5bC0zLTEzLTI0IDEwIDIgMTQtMSAyIDEzIDYgMjUtMTJaIiBmaWxsPSIjZmZjZjYwIi8+CiAgPHBhdGggZD0ibTM2IDE0MiAzMC0xNG0tMTItOSAyIDEzIDExIDgiLz4KIDwvZz4KIDxwYXRoIGQ9Ik0xOTEgNDhxOC0xMSAxMy0xM20tNiAyMyAxNC01bS0zMS0xMyAzLTEwIiBzdHJva2Utd2lkdGg9IjMiLz4KIDxwYXRoIGQ9Ik01MyAxNjRDMiAxOTAgOTYgMjEwIDExNiAxNzEiIHN0cm9rZT0iI2QwOGU5MCIgc3Ryb2tlLWRhc2hhcnJheT0iNCA3IiBzdHJva2Utd2lkdGg9IjIuMyIvPgo8L3N2Zz4K" alt="">
+          <div class="lineup" id="lineup"></div>
+          <img class="intro-doodle" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjMwIDIxMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSJub25lIiBzdHJva2U9IiMzODIzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8ZGVmcz4KICAgPHBhdGggaWQ9InNwIiBkPSJNMCAtMTdRMSAtMyAxMiAwUTIgMyAwIDE3US0yIDMgLTEyIDBRLTIgLTMgMCAtMTdaIiBmaWxsPSIjZmZkMDViIiBzdHJva2Utd2lkdGg9IjIuNiIvPgogPC9kZWZzPgogPHVzZSBocmVmPSIjc3AiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3MSA3Mykgcm90YXRlKDgpIi8+CiA8dXNlIGhyZWY9IiNzcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEgMTM3KSByb3RhdGUoLTkpIHNjYWxlKC43KSIvPgogPHBhdGggZD0iTTE0NSAxNDRDMTY3IDE2MSAyMTMgMTU3IDE5OSAxMzUgMTgzIDExNCAxNTYgMTY4IDIyMiAxODMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtZGFzaGFycmF5PSI0IDciIHN0cm9rZT0iI2QwOGU5MCIvPgogPHBhdGggZD0iTTg2IDU2QzgzIDUxIDU5IDI4IDc2IDIyIDg1IDE5IDg4IDM0IDg4IDM0UzEwMCAxOSAxMDcgMzBRMTE0IDQxIDg2IDU2WiIgZmlsbD0iI2ZmNzE5MiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiA8cGF0aCBkPSJNMTE5IDU4cTExLTEyIDIyLTEybS0xNiAyMCAxNy0zTTExMCA1MGw2LTEyIiBzdHJva2U9IiNlZDY1ODMiIHN0cm9rZS13aWR0aD0iMy40Ii8+CiA8cGF0aCBkPSJNNDQgOTQgMjcgOTJtMTUgMTMtMjIgNG0yOCA2LTExIDUiIHN0cm9rZS13aWR0aD0iMy4yIi8+CiA8ZyBzdHJva2Utd2lkdGg9IjMiIHRyYW5zZm9ybT0icm90YXRlKDE1LDEwNywxMTEpIj4KICAgPHJlY3QgeD0iNTciIHk9Ijc5IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjcwIiByeD0iNSIgZmlsbD0iI2ZmYjVjNSIvPgogICA8cGF0aCBkPSJtNTggMTQzIDUwLTQyIDUxIDQzcTAgNS01IDVINjNxLTUgMC01LTZaIiBmaWxsPSIjZmZkMmRiIi8+CiAgIDxwYXRoIGQ9Im01OCA4MyA0OCAzMnEzIDIgNiAwbDQ4LTMycTAtNC01LTRINjNxLTQgMC01IDRaIiBmaWxsPSIjZmZmZGY4Ii8+CiAgIDxwYXRoIGQ9Ik0xMTAgMTMwYy00LTMtMjAtMTEtMTgtMjJxNS0xMyAxOC0zYzktMTAgMTgtNSAxNyA0cS0xIDktMTcgMjFaIiBmaWxsPSIjZmE0Zjc3Ii8+CiAgIDxwYXRoIGQ9Im05NyAxMTBxMS00IDUtNCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KIDwvZz4KPC9zdmc+Cg==" alt="">
+        </div>
+        <div class="guide">
+          <h2 id="how-to-play"><svg aria-hidden="true"><use href="#spark"/></svg>Как играть<svg aria-hidden="true"><use href="#spark"/></svg></h2>
+          <ol class="rules">
+            <li><span>Прочитай фразу или короткую историю. В игре <b>50&nbsp;карточек</b>, по&nbsp;10 на&nbsp;каждого героя.</span></li>
+            <li><span>Угадай, кто из пятерых так сказал или поступил, и&nbsp;<b>нажми на&nbsp;его портрет</b>.</span></li>
+            <li><span>За верный ответ герой получает <b>3&nbsp;очка</b>. Собери <b>по&nbsp;30&nbsp;очков у&nbsp;каждого</b>!</span></li>
+          </ol>
+          <button type="button" class="primary" id="start"><svg aria-hidden="true" viewBox="0 0 32 30"><path d="M16 28C13 25 2 17 2 9a7.5 7.5 0 0 1 14-3A7.5 7.5 0 0 1 30 9c0 8-11 16-14 19Z" fill="currentColor"/></svg>Начать игру</button>
+          <button type="button" id="resume" hidden>Продолжить</button>
+        </div>
+      </section>
+      <div id="play" hidden>
         <section class="stage" aria-label="Игровая карточка">
           <img class="doodle heart" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjMwIDIxMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSJub25lIiBzdHJva2U9IiMzODIzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8ZGVmcz4KICAgPHBhdGggaWQ9InNwIiBkPSJNMCAtMThRMiAtMyAxMyAwUTIgMyAwIDE4US0yIDMgLTEzIDBRLTIgLTMgMCAtMThaIiBmaWxsPSIjZmZjZTU1IiBzdHJva2Utd2lkdGg9IjIuNiIvPgogPC9kZWZzPgogPHVzZSBocmVmPSIjc3AiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyIDU3KSByb3RhdGUoLTgpIi8+CiA8dXNlIGhyZWY9IiNzcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc3IDE0NSkgcm90YXRlKDEyKSBzY2FsZSguNykiLz4KIDxwYXRoIGQ9Ik03OSA0NWwzLTEybTcgMTYgOC03bS0yOCA1LTYtOCIgc3Ryb2tlPSIjZWQ2NTgzIiBzdHJva2Utd2lkdGg9IjMuMyIvPgogPGcgc3Ryb2tlLXdpZHRoPSIzLjIiIHRyYW5zZm9ybT0icm90YXRlKC0xNCwxMTAsMTEwKSI+CiAgPHBhdGggZD0iTTExNSAxNDRDMTA4IDEzOCA2MSAxMTMgNjEgODNDNjEgNTIgOTYgNTAgMTEwIDc1IDEyMyA0OSAxNjAgNTQgMTYwIDgzUTE2MSAxMTAgMTE1IDE0NFoiIGZpbGw9IiNmZjY5OGEiLz4KICA8cGF0aCBkPSJNMTEwIDc1QzEyMCA2MCAxMzYgNTUgMTQ2IDY2IDEzOCA2MiAxMjQgNjkgMTE0IDg3IDEwMSA2MiA4MSA2MCA3MSA3NiA3MiA2MCA5NSA1MiAxMTAgNzVaIiBmaWxsPSIjZmY5YWFiIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJNNzkgMTE2cTExIDYgMjcgOWMyMC01IDQyLTE5IDUyLTMzcS02IDIxLTQzIDUwWiIgZmlsbD0iI2VjNDE2YyIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTTczIDg3cS0yLTkgNS0xNG01LTMgMy0uOCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHBhdGggZD0iTTExNyAxMDNsNjktMzNtLTgxIDQwLTY4IDMyIi8+CiAgPHBhdGggZD0ibTE3MSA2NyAyNC0xLTE1IDE3LTItOVoiIGZpbGw9IiNmZmNkNWIiLz4KICA8cGF0aCBkPSJNNjQgMTI5bC0zLTEzLTI0IDEwIDIgMTQtMSAyIDEzIDYgMjUtMTJaIiBmaWxsPSIjZmZjZjYwIi8+CiAgPHBhdGggZD0ibTM2IDE0MiAzMC0xNG0tMTItOSAyIDEzIDExIDgiLz4KIDwvZz4KIDxwYXRoIGQ9Ik0xOTEgNDhxOC0xMSAxMy0xM20tNiAyMyAxNC01bS0zMS0xMyAzLTEwIiBzdHJva2Utd2lkdGg9IjMiLz4KIDxwYXRoIGQ9Ik01MyAxNjRDMiAxOTAgOTYgMjEwIDExNiAxNzEiIHN0cm9rZT0iI2QwOGU5MCIgc3Ryb2tlLWRhc2hhcnJheT0iNCA3IiBzdHJva2Utd2lkdGg9IjIuMyIvPgo8L3N2Zz4K" alt="">
           <img class="doodle envelope" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjMwIDIxMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSJub25lIiBzdHJva2U9IiMzODIzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8ZGVmcz4KICAgPHBhdGggaWQ9InNwIiBkPSJNMCAtMTdRMSAtMyAxMiAwUTIgMyAwIDE3US0yIDMgLTEyIDBRLTIgLTMgMCAtMTdaIiBmaWxsPSIjZmZkMDViIiBzdHJva2Utd2lkdGg9IjIuNiIvPgogPC9kZWZzPgogPHVzZSBocmVmPSIjc3AiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3MSA3Mykgcm90YXRlKDgpIi8+CiA8dXNlIGhyZWY9IiNzcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEgMTM3KSByb3RhdGUoLTkpIHNjYWxlKC43KSIvPgogPHBhdGggZD0iTTE0NSAxNDRDMTY3IDE2MSAyMTMgMTU3IDE5OSAxMzUgMTgzIDExNCAxNTYgMTY4IDIyMiAxODMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtZGFzaGFycmF5PSI0IDciIHN0cm9rZT0iI2QwOGU5MCIvPgogPHBhdGggZD0iTTg2IDU2QzgzIDUxIDU5IDI4IDc2IDIyIDg1IDE5IDg4IDM0IDg4IDM0UzEwMCAxOSAxMDcgMzBRMTE0IDQxIDg2IDU2WiIgZmlsbD0iI2ZmNzE5MiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiA8cGF0aCBkPSJNMTE5IDU4cTExLTEyIDIyLTEybS0xNiAyMCAxNy0zTTExMCA1MGw2LTEyIiBzdHJva2U9IiNlZDY1ODMiIHN0cm9rZS13aWR0aD0iMy40Ii8+CiA8cGF0aCBkPSJNNDQgOTQgMjcgOTJtMTUgMTMtMjIgNG0yOCA2LTExIDUiIHN0cm9rZS13aWR0aD0iMy4yIi8+CiA8ZyBzdHJva2Utd2lkdGg9IjMiIHRyYW5zZm9ybT0icm90YXRlKDE1LDEwNywxMTEpIj4KICAgPHJlY3QgeD0iNTciIHk9Ijc5IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjcwIiByeD0iNSIgZmlsbD0iI2ZmYjVjNSIvPgogICA8cGF0aCBkPSJtNTggMTQzIDUwLTQyIDUxIDQzcTAgNS01IDVINjNxLTUgMC01LTZaIiBmaWxsPSIjZmZkMmRiIi8+CiAgIDxwYXRoIGQ9Im01OCA4MyA0OCAzMnEzIDIgNiAwbDQ4LTMycTAtNC01LTRINjNxLTQgMC01IDRaIiBmaWxsPSIjZmZmZGY4Ii8+CiAgIDxwYXRoIGQ9Ik0xMTAgMTMwYy00LTMtMjAtMTEtMTgtMjJxNS0xMyAxOC0zYzktMTAgMTgtNSAxNyA0cS0xIDktMTcgMjFaIiBmaWxsPSIjZmE0Zjc3Ii8+CiAgIDxwYXRoIGQ9Im05NyAxMTBxMS00IDUtNCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KIDwvZz4KPC9zdmc+Cg==" alt="">
@@ -399,7 +513,7 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
             <svg class="quotation opening" aria-hidden="true"><use href="#quote-mark"/></svg>
             <svg class="quotation closing" aria-hidden="true"><use href="#quote-mark"/></svg>
             <svg class="tail" viewBox="0 0 44 31" aria-hidden="true"><path d="M1 1Q20 11 14 29Q35 21 42 1" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="var(--paper)"/></svg>
-            <div class="content" aria-live="polite" aria-atomic="true" id="content"></div>
+            <div class="content" tabindex="-1" aria-live="polite" aria-atomic="true" id="content"></div>
           </div>
         </section>
         <div class="action">
@@ -1005,6 +1119,7 @@ function tally(s) {
 const byId = id => document.getElementById(id);
 const play = byId('play'), bubble = byId('bubble'), cast = byId('cast');
 const next = byId('next'), result = byId('result'), modal = byId('modal');
+const intro = byId('intro'), resume = byId('resume');
 const storageKey = 'typages-offline-1';
 const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
 let state, sound = true, audio, reviewFilter = 'wrong';
@@ -1133,7 +1248,7 @@ function draw() {
 }
 
 function answer(type) {
-  if (state.phase!=='ask' || modal.open) return;
+  if (!intro.hidden || state.phase!=='ask' || modal.open) return;
   state=pick(state,type);save();draw();
   const entry=tally(state).log.at(-1);
   effect(entry.right?'yes':'no');
@@ -1142,7 +1257,7 @@ function answer(type) {
   if (bubble.getBoundingClientRect().top<0) bubble.scrollIntoView({block:'center'});
 }
 next.onclick=()=>{
-  if (state.phase!=='reveal') return;
+  if (!intro.hidden || state.phase!=='reveal') return;
   state=nextCard(state);save();draw();
   if (state.phase==='end') {
     window.scrollTo(0,0);
@@ -1155,9 +1270,22 @@ next.onclick=()=>{
     if (bubble.getBoundingClientRect().top<0) bubble.scrollIntoView({block:'center'});
   }
 };
-function reset() {
-  modal.close();state=newGame(state.order);save();draw();effect('deal');window.scrollTo(0,0);
+function enterGame(fresh) {
+  if (modal.open) modal.close();
+  if (fresh) state = newGame(state.order);
+  intro.hidden = true;
+  byId('hud').hidden = false;
+  document.body.classList.remove('welcome');
+  draw();
+  save();
+  window.scrollTo(0,0);
+  const target = state.phase === 'end' ? result.querySelector('h2') :
+    state.phase === 'reveal' ? next : byId('content');
+  target.focus({preventScroll:true});
+  if (state.phase === 'ask') effect('deal');
 }
+
+function reset() { enterGame(true); }
 
 // В итогах отдельно показываем пропущенные признаки зрелости и ложные совпадения.
 function drawResult(stats) {
@@ -1198,13 +1326,14 @@ function openModal(title,body,controls) {
 }
 modal.querySelector('.close').onclick=()=>modal.close();
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
-byId('restart').onclick=()=>{
+function confirmRestart() {
   if(state.phase==='end'||(state.phase==='ask'&&!state.answers.length)) return reset();
   openModal('Начать заново?', '<p>Текущий счёт и ответы сбросятся. У тебя будет новая подборка из 50 карточек.</p>',
     '<button class="secondary" id="cancel">Отмена</button><button class="primary" id="confirm">Начать заново</button>');
   byId('cancel').onclick=()=>modal.close();
   byId('confirm').onclick=reset;
-};
+}
+byId('restart').onclick=confirmRestart;
 byId('help').onclick=()=>{
   openModal('Как играть',
     '<p>Прочитай фразу или историю и нажми на портрет того, кто мог это сказать или сделать.</p>'+
@@ -1230,13 +1359,28 @@ function review(mode) {
   byId('back').onclick=()=>modal.close();
 }
 document.addEventListener('keydown',e=>{
-  if(modal.open || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if(!intro.hidden || modal.open || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   if(state.phase==='ask' && /^[1-5]$/.test(e.key)) {e.preventDefault();answer(TYPES[+e.key-1]);}
   else if(state.phase==='reveal' && ['Enter',' '].includes(e.key) && !document.activeElement.closest('nav')){
     e.preventDefault();next.click();
   }
 });
-state=restore();makeCast();drawSound();draw();save();
+// Сначала показываем правила. Игровое поле и горячие клавиши включаются после старта.
+state = restore();
+byId('lineup').innerHTML = TYPES.map(id => '<span>'+photo(id)+'</span>').join('');
+makeCast();
+drawSound();
+if (state.answers.length) {
+  resume.hidden = false;
+  const number = state.answers.length + (state.phase === 'ask' ? 1 : 0);
+  resume.textContent = state.phase === 'end' ? 'Посмотреть прошлый результат' :
+    'Продолжить с карточки ' + number + ' из ' + LENGTH;
+}
+resume.onclick = () => enterGame(false);
+byId('start').onclick = () => {
+  if (state.phase !== 'end' && state.answers.length) return confirmRestart();
+  enterGame(state.phase === 'end');
+};
 
 </script>
 </body>
