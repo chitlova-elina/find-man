@@ -103,10 +103,10 @@ h1 em svg{width:105%;height:.28em;position:absolute;left:1%;bottom:-.16em;transf
 .person:nth-child(2){--tilt:-1.6deg;--shift:1px}
 .person:nth-child(4){--tilt:1.6deg;--shift:1px}
 .person:nth-child(5){--tilt:3deg;--shift:10px}
-.portrait{aspect-ratio:1/1;display:block;width:100%;overflow:hidden;border-radius:19px 19px 0 0;border-bottom:var(--line);background:#ffe5cf}
+.portrait{aspect-ratio:1/1;display:block;width:100%;overflow:hidden;position:relative;border-block:var(--line);background:#ffe5cf}
 .portrait img{width:100%;height:100%;object-fit:cover;transition:transform .33s ease}
-.bio{display:flex;flex-direction:column;align-items:center;flex:1;justify-content:space-between;padding:11px 8% 15px;gap:7px}
-.name{font-size:clamp(1rem,min(1.48vw,2.4svh),1.24rem);line-height:1.16;letter-spacing:-.035em;display:grid;place-content:center;flex:1;white-space:nowrap}
+.bio{display:block;padding:9px 8% 11px}
+.name{font-size:clamp(1rem,min(1.48vw,2.4svh),1.24rem);line-height:1.16;letter-spacing:-.035em;display:block;align-content:center;flex:1;padding:8px 4px;text-align:center;text-wrap:balance}
 .person[data-type="mama"] .name{font-size:clamp(.86rem,min(1.22vw,1.92svh),1.015rem);letter-spacing:-.05em}
 .meter{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}
 .chunks{display:flex;gap:3px;flex:auto}
@@ -138,7 +138,7 @@ h1 em svg{width:105%;height:.28em;position:absolute;left:1%;bottom:-.16em;transf
 .revealed .person:not(.yes,.no){filter:saturate(.6);opacity:.74}
 .revealed .yes{--lift:-6px;background:#edfff4;box-shadow:0 4px 0 var(--ink),0 0 0 5px #4ad6a4}
 .revealed .no{background:#fff0f2;box-shadow:0 4px 0 var(--ink),0 0 0 4px #f84973}
-.pill{position:absolute;right:-5px;top:-11px;border:var(--line);color:white;background:#107250;border-radius:40px;box-shadow:0 2px var(--ink);font-size:1.08rem;line-height:1;padding:6px;gap:2px;animation:pop .25s ease both}
+.pill{position:absolute;right:6px;bottom:7px;border:var(--line);color:white;background:#107250;border-radius:40px;box-shadow:0 2px var(--ink);font-size:1.08rem;line-height:1;padding:6px;gap:2px;animation:pop .25s ease both}
 .pill:not(:empty){min-width:36px}
 .pill .icon{stroke-width:3}
 .pill.bonus{padding:6px 11px 6px 6px}
@@ -190,8 +190,8 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   :root{--width:93vw;--gap:12px;--stage-width:68vw}
   .bio{padding:9px 5% 12px}
   .name{font-size:1.01rem}
-  .person[data-type="mama"] .name{font-size:.94rem;white-space:normal;display:block}
-  .name{white-space:normal;display:flex;align-items:center}
+  .person[data-type="mama"] .name{font-size:.94rem}
+  .name{padding:6px 3px}
   .meter{gap:6px}
   .readout{font-size:.82rem}
   .hud{gap:15px}.hud nav{gap:9px}
@@ -250,14 +250,13 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   .person{grid-column:span 2;border-radius:15px;border-width:1.8px;box-shadow:0 3px 0 var(--ink)}
   .person:nth-child(n){--shift:0px;--tilt:0deg}
   .person:nth-child(4){grid-column:2/span 2}
-  .portrait{border-radius:13px 13px 0 0;border-width:1.8px}
-  .bio{padding:6px 4px 8px;gap:4px}
-  .name,.person[data-type="mama"] .name{font-size:clamp(.875rem,3.5vw,1rem);letter-spacing:-.035em;white-space:normal;line-height:1.1;display:flex;align-items:center}
-  .person[data-type="mama"] .name{display:block}
+  .portrait{border-width:1.8px}
+  .bio{padding:4px 4px 5px}
+  .name,.person[data-type="mama"] .name{font-size:clamp(.875rem,3.5vw,1rem);letter-spacing:-.035em;white-space:normal;line-height:1.1;padding:5px 2px}
   .readout{font-size:.815rem}
   .meter{justify-content:center}
   .chunks{display:none}
-  .pill{font-size:.89rem;top:-9px;right:-5px;padding:4px}
+  .pill{font-size:.89rem;bottom:5px;right:4px;padding:3px}
   .pill:not(:empty){min-width:30px}
   .pill.bonus{padding:4px 7px 4px 3px}
   .revealed .yes{--lift:-3px;box-shadow:0 3px 0 var(--ink),0 0 0 3px #4ad6a4}
@@ -288,8 +287,8 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   .prompt,.reason{font-size:1rem;line-height:1.27}
   .action{height:62px;padding-top:10px}
   .cast{max-width:min(100%,345px);margin-top:3px;row-gap:13px}
-  .bio{padding:4px 2px 6px;gap:3px}
-  .name,.person[data-type="mama"] .name{font-size:.85rem}
+  .bio{padding:3px 2px 4px}
+  .name,.person[data-type="mama"] .name{font-size:.85rem;padding:4px 2px}
   .hint{margin-top:15px}
 }
 @media(max-width:365px) {
@@ -336,7 +335,7 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   .hint{margin-top:34px}
   .bio{padding:7px 4% 10px}
   .name{font-size:.95rem}
-  .person[data-type="mama"] .name{font-size:.85rem}
+  .person[data-type="mama"] .name{font-size:.85rem;padding:4px 2px}
 }
 @media(max-width:760px) and (max-height:708px){
   .hint{display:none}
@@ -352,14 +351,9 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
 @media(min-width:761px) and (max-height:910px){
   .hint{margin-top:37px}
 }
-@media(min-width:1101px) {
-  .name,.person[data-type="mama"] .name{white-space:normal;display:flex;align-items:center}
-  .person[data-type="mama"] .name{display:block;align-content:center}
-}
-
 /* Заставка. Иллюстрации здесь только знакомят с героями. */
 .welcome .page {
-  min-height:100svh;display:grid;align-content:center;
+  min-height:100svh;display:grid;align-content:center;grid-template-columns:minmax(0,1fr);
   padding-block:calc(clamp(20px,4svh,55px) + env(safe-area-inset-top)) calc(clamp(26px,5svh,64px) + env(safe-area-inset-bottom));
 }
 .welcome h1 {margin:0 auto clamp(35px,5.6svh,64px)}
@@ -369,21 +363,22 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   margin:auto;position:relative;
 }
 .intro-art{display:flex;align-items:center;justify-content:center;position:relative}
-.lineup{display:flex;justify-content:center;align-items:flex-end;pointer-events:none;
+.lineup{display:flex;min-width:0;justify-content:center;align-items:flex-end;pointer-events:none;
   /* Совмещаем край маски с верхом плашки, чтобы уголки не показывались сбоку. */
-  clip-path:inset(-42% -20% 12.5% -20%)}
-.lineup span{display:block;width:var(--photo-size);aspect-ratio:1/1.12;border:var(--line);
+  clip-path:inset(-42% -20% calc(.14 * var(--photo-size)) -20%)}
+.lineup span{display:block;width:var(--photo-size);height:calc(var(--photo-size) * 1.12 + 2.65em);border:var(--line);
+  font-size:clamp(15px,min(1.77vw,2.1svh),19px);
   padding:4px;background:var(--paper);border-radius:18px;position:relative;box-shadow:0 3px var(--ink);
   transform-origin:bottom center;transform:rotate(var(--angle,0deg)) translateY(var(--down,0%))}
-.lineup span+span{margin-left:calc(-1 * var(--photo-size) * .075)}
-.lineup span:nth-child(1){--angle:-11deg;--down:13%}
-.lineup span:nth-child(2){--angle:-5.5deg;--down:4%;z-index:1}
+.lineup span+span{margin-left:calc(-1 * var(--photo-size) * .035)}
+.lineup span:nth-child(1){--angle:-8deg;--down:9%}
+.lineup span:nth-child(2){--angle:-4deg;--down:3%;z-index:1}
 .lineup span:nth-child(3){z-index:2}
-.lineup span:nth-child(4){--angle:5.5deg;--down:4%;z-index:1}
-.lineup span:nth-child(5){--angle:11deg;--down:13%}
+.lineup span:nth-child(4){--angle:4deg;--down:3%;z-index:1}
+.lineup span:nth-child(5){--angle:8deg;--down:9%}
 /* Небольшой сдвиг по времени создаёт волну. Наклон у каждого героя сохраняется. */
 @keyframes peek {
-  0%, 100% {translate:0 20%}
+  0%, 100% {translate:0 calc(.20 * var(--photo-size))}
   48% {translate:0 -7%}
   58% {translate:0 -6%}
 }
@@ -395,7 +390,8 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   .welcome .lineup span:nth-child(4){animation-delay:-1.08s}
   .welcome .lineup span:nth-child(5){animation-delay:-.36s}
 }
-.lineup img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.lineup b{display:block;align-content:center;height:2.65em;line-height:1.04;letter-spacing:-.035em;text-align:center}
+.lineup img{width:100%;height:calc(var(--photo-size) - 12px);object-fit:cover;object-position:top;border-radius:12px}
 .intro-doodle{position:absolute;width:clamp(93px,13vw,184px);top:44%;pointer-events:none}
 .intro-doodle:first-child{left:0;transform:rotate(-8deg)}
 .intro-doodle:last-child{right:0;transform:rotate(5deg)}
@@ -431,14 +427,20 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   #intro{--panel:min(94%,690px)}
 }
 @media(max-width:760px){
-  #intro{--panel:100%;--photo-size:clamp(53px,17.4vw,95px)}
+  #intro{--panel:100%;--photo-size:min(18.35vw,105px)}
   .welcome h1{margin-bottom:clamp(29px,4.9svh,43px);font-size:clamp(2rem,8.8vw,2.68rem)}
   .welcome .page{padding-block:calc(21px + env(safe-area-inset-top)) calc(28px + env(safe-area-inset-bottom))}
   .intro-doodle{width:min(16vw,83px);top:calc(-1 * clamp(49px,14vw,76px));transform-origin:top}
   .intro-doodle:first-child{transform:translateY(-56%) rotate(-7deg);left:-.5%}
   .intro-doodle:last-child{transform:translateY(-56%) rotate(6deg);right:-.5%}
-  .lineup span{border-width:1.6px;border-radius:11px;padding:2px;box-shadow:none}
-  .lineup img{border-radius:8px}
+  .lineup span{font-size:clamp(10px,3vw,16px);border-width:1.6px;border-radius:11px;padding:2px;box-shadow:none}
+  .lineup span:nth-child(3){width:calc(1.12 * var(--photo-size))}
+  .lineup span:nth-child(1){--angle:-5deg}
+  .lineup span:nth-child(2){--angle:-2.5deg}
+  .lineup span:nth-child(4){--angle:2.5deg}
+  .lineup span:nth-child(5){--angle:5deg}
+  .lineup b{margin-inline:-2px;letter-spacing:-.045em}
+  .lineup img{height:calc(var(--photo-size) - 6px);border-radius:8px}
   .guide{border-radius:22px;padding:clamp(18px,3svh,29px) clamp(16px,5.2vw,34px) clamp(23px,3.7svh,33px)}
   #how-to-play{font-size:clamp(1.45rem,6.3vw,1.84rem);gap:10px}
   .rules{gap:clamp(13px,2.3svh,20px);font-size:clamp(1rem,4.25vw,1.16rem);line-height:1.39;margin:clamp(16px,2.7svh,23px) auto clamp(20px,3.4svh,32px)}
@@ -454,12 +456,13 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   #resume{margin-top:11px}
 }
 @media(max-width:380px) and (max-height:610px){
-  .welcome h1{font-size:1.72rem;margin-bottom:19px}
-  .guide{padding:12px 12px 16px}
+  .welcome .page{padding-block:10px 15px}
+  .welcome h1{font-size:1.64rem;margin-bottom:17px}
+  .guide{padding:10px 10px 14px}
   .intro-doodle{width:13vw}
-  .rules{gap:9px;margin-block:11px 15px}
-  #intro{--photo-size:15.5vw}
+  .rules{gap:8px;margin-block:10px 13px}
   #start{min-height:50px}
+  #resume{padding-block:6px;margin-top:8px}
 }
 
 </style>
@@ -497,7 +500,7 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
     <main>
       <h1>Найди <em>зрелого<svg viewBox="0 0 240 19" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q93-3 237 8M38 17Q121 5 210 12" fill="none" stroke="#ff7592" stroke-linecap="round" stroke-width="4"/></svg></em> мужчину</h1>
       <section id="intro" aria-labelledby="how-to-play">
-        <div class="intro-art" aria-hidden="true">
+        <div class="intro-art" role="group" aria-label="Пять типажей">
           <img class="intro-doodle" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjMwIDIxMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSJub25lIiBzdHJva2U9IiMzODIzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8ZGVmcz4KICAgPHBhdGggaWQ9InNwIiBkPSJNMCAtMThRMiAtMyAxMyAwUTIgMyAwIDE4US0yIDMgLTEzIDBRLTIgLTMgMCAtMThaIiBmaWxsPSIjZmZjZTU1IiBzdHJva2Utd2lkdGg9IjIuNiIvPgogPC9kZWZzPgogPHVzZSBocmVmPSIjc3AiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyIDU3KSByb3RhdGUoLTgpIi8+CiA8dXNlIGhyZWY9IiNzcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc3IDE0NSkgcm90YXRlKDEyKSBzY2FsZSguNykiLz4KIDxwYXRoIGQ9Ik03OSA0NWwzLTEybTcgMTYgOC03bS0yOCA1LTYtOCIgc3Ryb2tlPSIjZWQ2NTgzIiBzdHJva2Utd2lkdGg9IjMuMyIvPgogPGcgc3Ryb2tlLXdpZHRoPSIzLjIiIHRyYW5zZm9ybT0icm90YXRlKC0xNCwxMTAsMTEwKSI+CiAgPHBhdGggZD0iTTExNSAxNDRDMTA4IDEzOCA2MSAxMTMgNjEgODNDNjEgNTIgOTYgNTAgMTEwIDc1IDEyMyA0OSAxNjAgNTQgMTYwIDgzUTE2MSAxMTAgMTE1IDE0NFoiIGZpbGw9IiNmZjY5OGEiLz4KICA8cGF0aCBkPSJNMTEwIDc1QzEyMCA2MCAxMzYgNTUgMTQ2IDY2IDEzOCA2MiAxMjQgNjkgMTE0IDg3IDEwMSA2MiA4MSA2MCA3MSA3NiA3MiA2MCA5NSA1MiAxMTAgNzVaIiBmaWxsPSIjZmY5YWFiIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJNNzkgMTE2cTExIDYgMjcgOWMyMC01IDQyLTE5IDUyLTMzcS02IDIxLTQzIDUwWiIgZmlsbD0iI2VjNDE2YyIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTTczIDg3cS0yLTkgNS0xNG01LTMgMy0uOCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHBhdGggZD0iTTExNyAxMDNsNjktMzNtLTgxIDQwLTY4IDMyIi8+CiAgPHBhdGggZD0ibTE3MSA2NyAyNC0xLTE1IDE3LTItOVoiIGZpbGw9IiNmZmNkNWIiLz4KICA8cGF0aCBkPSJNNjQgMTI5bC0zLTEzLTI0IDEwIDIgMTQtMSAyIDEzIDYgMjUtMTJaIiBmaWxsPSIjZmZjZjYwIi8+CiAgPHBhdGggZD0ibTM2IDE0MiAzMC0xNG0tMTItOSAyIDEzIDExIDgiLz4KIDwvZz4KIDxwYXRoIGQ9Ik0xOTEgNDhxOC0xMSAxMy0xM20tNiAyMyAxNC01bS0zMS0xMyAzLTEwIiBzdHJva2Utd2lkdGg9IjMiLz4KIDxwYXRoIGQ9Ik01MyAxNjRDMiAxOTAgOTYgMjEwIDExNiAxNzEiIHN0cm9rZT0iI2QwOGU5MCIgc3Ryb2tlLWRhc2hhcnJheT0iNCA3IiBzdHJva2Utd2lkdGg9IjIuMyIvPgo8L3N2Zz4K" alt="">
           <div class="lineup" id="lineup"></div>
           <img class="intro-doodle" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjMwIDIxMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSJub25lIiBzdHJva2U9IiMzODIzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8ZGVmcz4KICAgPHBhdGggaWQ9InNwIiBkPSJNMCAtMTdRMSAtMyAxMiAwUTIgMyAwIDE3US0yIDMgLTEyIDBRLTIgLTMgMCAtMTdaIiBmaWxsPSIjZmZkMDViIiBzdHJva2Utd2lkdGg9IjIuNiIvPgogPC9kZWZzPgogPHVzZSBocmVmPSIjc3AiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3MSA3Mykgcm90YXRlKDgpIi8+CiA8dXNlIGhyZWY9IiNzcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEgMTM3KSByb3RhdGUoLTkpIHNjYWxlKC43KSIvPgogPHBhdGggZD0iTTE0NSAxNDRDMTY3IDE2MSAyMTMgMTU3IDE5OSAxMzUgMTgzIDExNCAxNTYgMTY4IDIyMiAxODMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtZGFzaGFycmF5PSI0IDciIHN0cm9rZT0iI2QwOGU5MCIvPgogPHBhdGggZD0iTTg2IDU2QzgzIDUxIDU5IDI4IDc2IDIyIDg1IDE5IDg4IDM0IDg4IDM0UzEwMCAxOSAxMDcgMzBRMTE0IDQxIDg2IDU2WiIgZmlsbD0iI2ZmNzE5MiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiA8cGF0aCBkPSJNMTE5IDU4cTExLTEyIDIyLTEybS0xNiAyMCAxNy0zTTExMCA1MGw2LTEyIiBzdHJva2U9IiNlZDY1ODMiIHN0cm9rZS13aWR0aD0iMy40Ii8+CiA8cGF0aCBkPSJNNDQgOTQgMjcgOTJtMTUgMTMtMjIgNG0yOCA2LTExIDUiIHN0cm9rZS13aWR0aD0iMy4yIi8+CiA8ZyBzdHJva2Utd2lkdGg9IjMiIHRyYW5zZm9ybT0icm90YXRlKDE1LDEwNywxMTEpIj4KICAgPHJlY3QgeD0iNTciIHk9Ijc5IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjcwIiByeD0iNSIgZmlsbD0iI2ZmYjVjNSIvPgogICA8cGF0aCBkPSJtNTggMTQzIDUwLTQyIDUxIDQzcTAgNS01IDVINjNxLTUgMC01LTZaIiBmaWxsPSIjZmZkMmRiIi8+CiAgIDxwYXRoIGQ9Im01OCA4MyA0OCAzMnEzIDIgNiAwbDQ4LTMycTAtNC01LTRINjNxLTQgMC01IDRaIiBmaWxsPSIjZmZmZGY4Ii8+CiAgIDxwYXRoIGQ9Ik0xMTAgMTMwYy00LTMtMjAtMTEtMTgtMjJxNS0xMyAxOC0zYzktMTAgMTgtNSAxNyA0cS0xIDktMTcgMjFaIiBmaWxsPSIjZmE0Zjc3Ii8+CiAgIDxwYXRoIGQ9Im05NyAxMTBxMS00IDUtNCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KIDwvZz4KPC9zdmc+Cg==" alt="">
@@ -1195,10 +1198,10 @@ function makeCast() {
   cast.innerHTML=TYPES.map(id => {
     const name=CAST[id].name.replace('-', '-<wbr>');
     return '<button class="person" data-type="'+id+'">'+
-      '<span class="portrait">'+photo(id)+'</span><span class="bio">'+
-      '<span class="name">'+name+'</span><span class="meter"><span class="chunks">'+
-      '<i></i>'.repeat(PER_PERSON)+'</span><span class="readout"></span></span></span>'+
-      '<span hidden class="pill"></span></button>';
+      '<span class="name">'+name+'</span>'+
+      '<span class="portrait">'+photo(id)+'<span hidden class="pill"></span></span>'+
+      '<span class="bio"><span class="meter"><span class="chunks">'+
+      '<i></i>'.repeat(PER_PERSON)+'</span><span class="readout"></span></span></span></button>';
   }).join('');
   for (const btn of cast.children) {
     btn.addEventListener('click', () => answer(btn.dataset.type));
@@ -1375,7 +1378,10 @@ document.addEventListener('keydown',e=>{
 });
 // Сначала показываем правила. Игровое поле и горячие клавиши включаются после старта.
 state = restore();
-byId('lineup').innerHTML = TYPES.map(id => '<span>'+photo(id)+'</span>').join('');
+byId('lineup').innerHTML = TYPES.map(id => {
+  const title = CAST[id].name.replace('-', '-<br>').replace(' ', '<br>');
+  return '<span><b>'+title+'</b>'+photo(id)+'</span>';
+}).join('');
 makeCast();
 drawSound();
 if (state.answers.length) {
