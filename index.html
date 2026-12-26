@@ -369,7 +369,9 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   margin:auto;position:relative;
 }
 .intro-art{display:flex;align-items:center;justify-content:center;position:relative}
-.lineup{display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.lineup{display:flex;justify-content:center;align-items:flex-end;pointer-events:none;
+  /* Совмещаем край маски с верхом плашки, чтобы уголки не показывались сбоку. */
+  clip-path:inset(-42% -20% 12.5% -20%)}
 .lineup span{display:block;width:var(--photo-size);aspect-ratio:1/1.12;border:var(--line);
   padding:4px;background:var(--paper);border-radius:18px;position:relative;box-shadow:0 3px var(--ink);
   transform-origin:bottom center;transform:rotate(var(--angle,0deg)) translateY(var(--down,0%))}
@@ -379,6 +381,20 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
 .lineup span:nth-child(3){z-index:2}
 .lineup span:nth-child(4){--angle:5.5deg;--down:4%;z-index:1}
 .lineup span:nth-child(5){--angle:11deg;--down:13%}
+/* Небольшой сдвиг по времени создаёт волну. Наклон у каждого героя сохраняется. */
+@keyframes peek {
+  0%, 100% {translate:0 20%}
+  48% {translate:0 -7%}
+  58% {translate:0 -6%}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .welcome .lineup span {animation:peek 3.6s ease-in-out infinite;will-change:translate}
+  .welcome .lineup span:nth-child(1){animation-delay:-3.24s}
+  .welcome .lineup span:nth-child(2){animation-delay:-2.52s}
+  .welcome .lineup span:nth-child(3){animation-delay:-1.8s}
+  .welcome .lineup span:nth-child(4){animation-delay:-1.08s}
+  .welcome .lineup span:nth-child(5){animation-delay:-.36s}
+}
 .lineup img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
 .intro-doodle{position:absolute;width:clamp(93px,13vw,184px);top:44%;pointer-events:none}
 .intro-doodle:first-child{left:0;transform:rotate(-8deg)}
@@ -391,18 +407,13 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   display:flex;gap:14px;align-items:center;justify-content:center}
 #how-to-play svg{width:.68em;height:.94em;transform:rotate(-9deg)}
 #how-to-play svg:last-child{transform:rotate(11deg)}
-.rules{counter-reset:rule;text-align:left;list-style:none;padding:0;display:grid;
-  gap:clamp(13px,2.1svh,23px);margin:clamp(18px,3svh,31px) auto clamp(22px,3.6svh,37px);
-  font-size:clamp(1.1rem,2.28svh,1.305rem);line-height:1.38;letter-spacing:-.015em}
-.rules li{display:flex;align-items:center;gap:1em;counter-increment:rule}
-.rules li::before{content:counter(rule);content:counter(rule) / "";display:grid;place-items:center;flex:none;width:1.9em;height:1.9em;
-  border:1.8px solid var(--ink);border-radius:50%;background:#ffb8cb;
-  font-size:1.025em;font-weight:700;box-shadow:0 2px var(--ink)}
-.rules li:nth-child(2)::before{background:#ffdb7c}
-.rules li:nth-child(3)::before{background:#99e7cd}
-.rules span{text-wrap:balance}
-.rules b{font-weight:700}
-.rules li:last-child b:last-child{color:#bc204d}
+.rules{display:grid;justify-items:center;gap:clamp(12px,1.9svh,21px);margin:clamp(16px,2.7svh,28px) auto clamp(23px,3.55svh,36px);
+  text-align:center;font-size:clamp(1.09rem,2.25svh,1.30rem);line-height:1.41;letter-spacing:-.012em}
+.rules p{width:100%;margin:0 auto;text-wrap:balance}
+.rules strong{font-weight:700}
+.rules .accent{color:#c12753}
+.rules .accent span{white-space:nowrap}
+.rules p:last-child{padding-top:.12em}
 #start{font-size:clamp(1.46rem,3svh,1.77rem);line-height:1.15;letter-spacing:-.025em;
   min-height:clamp(64px,8.4svh,78px);width:min(100%,400px);gap:.48em;
   margin:auto;background:#da235a;border:2.4px solid var(--ink);box-shadow:0 5px var(--ink)}
@@ -431,8 +442,6 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   .guide{border-radius:22px;padding:clamp(18px,3svh,29px) clamp(16px,5.2vw,34px) clamp(23px,3.7svh,33px)}
   #how-to-play{font-size:clamp(1.45rem,6.3vw,1.84rem);gap:10px}
   .rules{gap:clamp(13px,2.3svh,20px);font-size:clamp(1rem,4.25vw,1.16rem);line-height:1.39;margin:clamp(16px,2.7svh,23px) auto clamp(20px,3.4svh,32px)}
-  .rules li{gap:12px;align-items:flex-start}
-  .rules li:before{width:1.72em;height:1.72em;border-width:1.6px}
   #start{font-size:1.4rem;min-height:60px}
   #resume{font-size:.95rem;margin-top:12px}
 }
@@ -448,7 +457,6 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   .welcome h1{font-size:1.72rem;margin-bottom:19px}
   .guide{padding:12px 12px 16px}
   .intro-doodle{width:13vw}
-  .rules li{gap:9px}
   .rules{gap:9px;margin-block:11px 15px}
   #intro{--photo-size:15.5vw}
   #start{min-height:50px}
@@ -496,11 +504,11 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
         </div>
         <div class="guide">
           <h2 id="how-to-play"><svg aria-hidden="true"><use href="#spark"/></svg>Как играть<svg aria-hidden="true"><use href="#spark"/></svg></h2>
-          <ol class="rules">
-            <li><span>Прочитай фразу или короткую историю. В игре <b>50&nbsp;карточек</b>, по&nbsp;10 на&nbsp;каждого героя.</span></li>
-            <li><span>Угадай, кто из пятерых так сказал или поступил, и&nbsp;<b>нажми на&nbsp;его портрет</b>.</span></li>
-            <li><span>За верный ответ герой получает <b>3&nbsp;очка</b>. Собери <b>по&nbsp;30&nbsp;очков у&nbsp;каждого</b>!</span></li>
-          </ol>
+          <div class="rules">
+            <p>На&nbsp;экране будут появляться фразы или короткие истории.</p>
+            <p>Угадай, кто из&nbsp;пятерых это сказал или так поступил, и&nbsp;<strong>нажми на&nbsp;его портрет</strong>.</p>
+            <p>Если правильно распределишь все <strong>50&nbsp;карточек</strong>, ты&nbsp;найдёшь Зрелого. А&nbsp;значит, знаешь, как выбрать <strong class="accent"><span>по-настоящему</span> зрелого мужчину!</strong></p>
+          </div>
           <button type="button" class="primary" id="start"><svg aria-hidden="true" viewBox="0 0 32 30"><path d="M16 28C13 25 2 17 2 9a7.5 7.5 0 0 1 14-3A7.5 7.5 0 0 1 30 9c0 8-11 16-14 19Z" fill="currentColor"/></svg>Начать игру</button>
           <button type="button" id="resume" hidden>Продолжить</button>
         </div>
