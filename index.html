@@ -478,6 +478,12 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
   #resume{padding-block:6px;margin-top:8px}
 }
 
+
+#stat-options, #stat-settings {font:400 .86rem/1.35 Manrope,Arial,sans-serif;color:var(--muted);margin:18px auto 0}
+#stat-options{max-width:min(100%,660px);text-align:center;text-wrap:balance;padding-inline:6px}
+#stat-options button{padding:9px 14px;color:#942043;font-weight:700;font-size:.93rem;text-decoration:underline;text-underline-offset:3px}
+#stat-settings{display:block;text-decoration:underline;text-underline-offset:3px;padding:4px 8px}
+@media(max-height:705px){#stat-options{margin-top:14px;font-size:.8rem}}
 </style>
 </head>
 <body class="welcome">
@@ -529,6 +535,12 @@ dialog::backdrop{background:#32122666;backdrop-filter:blur(4px)}
           <button type="button" class="primary" id="start"><svg aria-hidden="true" viewBox="0 0 32 30"><path d="M16 28C13 25 2 17 2 9a7.5 7.5 0 0 1 14-3A7.5 7.5 0 0 1 30 9c0 8-11 16-14 19Z" fill="currentColor"/></svg>Начать игру</button>
           <button type="button" id="resume" hidden>Продолжить</button>
         </div>
+        <div id="stat-options" hidden>
+          <p>Разрешить Яндекс Метрике считать посещения и действия в игре с помощью cookie? Играть можно и без статистики.</p>
+          <button type="button" id="stat-yes">Разрешить</button>
+          <button type="button" id="stat-no">Отказаться</button>
+        </div>
+        <button type="button" id="stat-settings" hidden>Статистика игры</button>
       </section>
       <div id="play" hidden>
         <section class="stage" aria-label="Игровая карточка">
@@ -1149,6 +1161,75 @@ const storageKey = 'typages-offline-1';
 const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
 let state, sound = true, audio, reviewFilter = 'wrong';
 
+// Работает только на опубликованной странице игры, с разрешения посетителя.
+const counterId = 115949792;
+const statsKey='find-man-statistics-v1';
+const publicGame=counterId>0 && location.origin==='https://chitlova-elina.github.io' &&
+  ['/find-man/', '/find-man/index.html'].includes(location.pathname);
+const events = {
+  game_start:'Начали партию', game_first_answer:'Ответили на первую карточку',
+  game_finish:'Дошли до результата', game_replay:'Сыграли ещё раз',
+  game_share:'Нажали «Поделиться результатом»'
+};
+let activeCounter=false;
+function sendStat(...args){
+  if (!activeCounter) return;
+  try {window.ym(counterId,...args);} catch {} // Блокировщик не должен мешать игре.
+}
+function enableCounter(){
+  if(!publicGame || activeCounter) return;
+  try {
+    if(typeof window.ym!=='function'){
+      const queue=function(){(queue.a=queue.a||[]).push(arguments)};
+      queue.l=Date.now();
+      window.ym=queue;
+      const script=document.createElement('script');
+      script.async=true;
+      script.src='https://mc.yandex.ru/metrika/tag.js?id='+counterId;
+      script.onerror=()=>{activeCounter=false;};
+      document.head.appendChild(script);
+    }
+    activeCounter=true;
+    sendStat('init',{ssr:true,referrer:document.referrer,url:location.href,
+      webvisor:false,clickmap:false,trackLinks:false,disableYtm:true,accurateTrackBounce:true});
+  } catch {activeCounter=false;}
+}
+function gameEvent(id){
+  if(!events[id])return;
+  sendStat('reachGoal',id);
+  sendStat('params',{'Действия в игре':events[id]});
+}
+function cardShown(){
+  // Номер хода, без текста, выбора, счёта или имени игрока.
+  sendStat('params',{'Показана карточка':String(state.answers.length+1).padStart(2,'0')});
+}
+function setupStatistics(){
+  if(!publicGame)return;
+  const panel=byId('stat-options'), settings=byId('stat-settings');
+  let saved=null;
+  try{saved=localStorage.getItem(statsKey);}catch{}
+  function renderOptions(ask){
+    panel.hidden=!ask;
+    settings.hidden=ask;
+    settings.textContent='Статистика игры '+(saved==='yes'?'включена':'выключена')+' · Изменить';
+  }
+  function choose(choice){
+    saved=choice;
+    try{localStorage.setItem(statsKey,choice);}catch{}
+    if(choice==='yes')enableCounter();
+    else if(activeCounter){
+      sendStat('destruct');
+      activeCounter=false;
+    }
+    renderOptions(false);
+  }
+  byId('stat-yes').onclick=()=>choose('yes');
+  byId('stat-no').onclick=()=>choose('no');
+  settings.onclick=()=>renderOptions(true);
+  renderOptions(saved!=='yes' && saved!=='no');
+  if(saved==='yes')enableCounter();
+}
+
 function restore() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -1275,6 +1356,7 @@ function draw() {
 function answer(type) {
   if (!intro.hidden || state.phase!=='ask' || modal.open) return;
   state=pick(state,type);save();draw();
+  if (state.answers.length===1) gameEvent('game_first_answer');
   const entry=tally(state).log.at(-1);
   effect(entry.right?'yes':'no');
   if (entry.right) burst(cast.querySelector('.yes'));
@@ -1284,6 +1366,8 @@ function answer(type) {
 next.onclick=()=>{
   if (!intro.hidden || state.phase!=='reveal') return;
   state=nextCard(state);save();draw();
+  if (state.phase==='end') gameEvent('game_finish');
+  else cardShown();
   if (state.phase==='end') {
     window.scrollTo(0,0);
     const total=tally(state).correct;
@@ -1297,6 +1381,7 @@ next.onclick=()=>{
 };
 function enterGame(fresh) {
   if (modal.open) modal.close();
+  const replay=fresh && state.phase==='end';
   if (fresh) state = newGame(state.order);
   intro.hidden = true;
   byId('hud').hidden = false;
@@ -1304,6 +1389,11 @@ function enterGame(fresh) {
   draw();
   save();
   window.scrollTo(0,0);
+  if (state.phase==='ask' && state.answers.length===0) {
+    gameEvent('game_start');
+    if(replay) gameEvent('game_replay');
+    cardShown();
+  }
   const target = state.phase === 'end' ? result.querySelector('h2') :
     state.phase === 'reveal' ? next : byId('content');
   target.focus({preventScroll:true});
@@ -1338,6 +1428,7 @@ function showMessageForCopy(message, copied=false) {
 async function shareResult(stats) {
   const button=byId('share');
   if (state.phase!=='end' || button.disabled) return;
+  gameEvent('game_share');
   const message=resultMessage(stats);
   button.disabled=true;
   try {
@@ -1444,6 +1535,7 @@ document.addEventListener('keydown',e=>{
 });
 // Сначала показываем правила. Игровое поле и горячие клавиши включаются после старта.
 state = restore();
+setupStatistics();
 byId('lineup').innerHTML = TYPES.map(id => {
   const title = CAST[id].name.replace('-', '-<br>').replace(' ', '<br>');
   return '<span><b>'+title+'</b>'+photo(id)+'</span>';
